@@ -716,5 +716,118 @@ compared to a node per symbol.
 
 # API reference
 
-
 ## Base Statistics
+
+### Count
+
+-   `count(x: ts[Union[float, np.ndarray]], interval:
+    Union[timedelta, int]=None, min_window: Union[timedelta,
+    int]=None, ignore_na: bool=True, trigger:
+    ts[object]=None, sampler: ts[object]=None, reset:
+    ts[object]=None, min_data_points: int=0 ) →
+    ts[Union[float, np.ndarray]]`:
+    -   *Inputs:*
+        -   **x:** the time-series data.
+        -   **interval:** the rolling interval over which to use data.
+            If unspecified or set to None, an expanding (unbounded)
+            window will be used. 
+            -   if an int, represents the number of ticks to use
+            -   if a timedelta, represents the time interval to keep
+                data (non-inclusive at left endpoint)
+        -   **min_window:** the minimum allowable interval to use before
+            outputting data
+            -   If the interval is a timedelta then this must also be a
+                timedelta. Example: interval=60s, min_window=30s means
+                to use a 60s rolling interval with no output for the
+                first 30s.
+            -   If the interval is a tick count then this must also be a
+                tick count. Example: interval=100, min_window=50 means
+                to use a 100-tick rolling interval with no output until
+                we have 50 ticks
+            -   *By default,* the min_window is equal to the
+                interval
+        -   **ignore_na:** if True, ignores NaN values in the window
+            (does not count them). If false, NaNvalues make the count
+            NaN.
+            -   *By default,* ignore_na is True
+        -   **trigger:** another optional time-series which can be used
+            to externally trigger computations. Whenever the trigger
+            ticks, the given statistic will be updated and returned. 
+            -   *By default*, the trigger is the series itself.
+        -   **sampler:** another optional time-series which specifies
+            when x *should* tick. The behavior is as follows:
+            -   If x ticks *and *sampler ticks, then the x tick is
+                considered valid and is used.
+            -   If x ticks but sampler does not tick, then the x tick is
+                considered invalid and is ignored.
+            -   If x does not tick but sampler ticks, then the x tick is
+                considered NaN and is handled based on the ignore_na
+                flag.
+            -   *By* *default*, the sampler is the series
+                itself.
+        -   **reset:** another optional time-series which, when ticked,
+            will clear all data in the interval and "reset" the
+            calculation
+            -   *By* *default*, there is no reset series.
+        -   **min_data_points**: the minimum number of valid (non-nan)
+            data points that must exist in the interval for a
+            calculation to be valid. If there are fewer than
+            min_data_points, NaN is returned.
+
+    -   *Output*: a time-series of how many data points are currently in
+        the interval. If a tick count is used, then it is necessarily
+        less than or equal to the interval.
+
+
+
+**Examples: Count** 
+
+``` python
+Starttime: 2020-01-01 00:00:00
+
+1. Default behavior
+
+>> x = {2020-01-01: 1, 2020-01-02: 2, 2020-01-03: 3, 2020-01-04: nan, 2020-01-05: 5}
+>> count(x, interval=3)
+
+{2020-01-03: 3, 2020-01-04: 2, 2020-01-05: 2} # NaN is not counted
+
+2. Including NaN
+
+>> count(x, interval=3, ignore_na=False)
+
+{2020-01-03: 3, 2020-01-04: nan, 2020-01-05: nan}
+
+
+3. Triggering
+
+>> trigger = {2020-01-03: True, 2020-01-05: True}
+>> count(x, interval=timedelta(days=3), min_window=timedelta(days=2), ignore_na=True, trigger=trigger)
+
+{2020-01-03: 3, 2020-01-05: 2}
+
+4. Sampling
+
+>> sampler = {2020-01-01: True, 2020-01-02: True, 2020-01-03: True, 2020-01-05: True, 2020-01-06: True}
+>> count(x, interval=timedelta(days=3), min_window=timedelta(days=2), sampler=sampler)
+
+{2020-01-03: 3, 2020-01-05: 2}
+Note: the x value at 2020-01-04 is ignored completely since sampler does not tick, while the value at 2020-01-06 is treated as NaN.
+
+5. Reset
+
+>> reset = {2020-01-04: True}
+>> count(x, interval=timedelta(days=3), min_window=timedelta(days=2), reset=reset)
+
+{2020-01-03: 3, 2020-01-04: 0, 2020-01-05: 1}
+Note: the window data is reset at 2020-01-04, and its value is NaN, so the count is 0
+
+
+6. NumPy
+
+>> x_np = {2020-01-01: [1,1], 2020-01-02: [2,np.nan], 2020-01-03: [3,3]}
+>> count(x_np, interval=3, min_window=1)
+
+{2020-01-01: [1,1], 2020-01-02: [2,1], 2020-01-03: [3,2]} # count is per element
+```
+
