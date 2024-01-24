@@ -243,7 +243,7 @@ ParquetReader(
 """
 ```
 
-### Subscription
+#### Subscription
 
 ```python
 def subscribe(
