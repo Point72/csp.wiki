@@ -870,57 +870,57 @@ Lets say we have this sequence of events on the actual market data
 feed's thread, coming in one the wire in this order.  The columns denote
 the time the callbacks come in off the market data thread.
 
-<table class="wrapped confluenceTable">
+<table>
 <tbody>
-<tr class="header">
-<th class="confluenceTh">Event</th>
-<th class="confluenceTh">T</th>
-<th class="confluenceTh">T+1</th>
-<th class="confluenceTh">T+2</th>
-<th class="confluenceTh">T+3</th>
-<th class="confluenceTh">T+4</th>
-<th class="confluenceTh">T+5</th>
-<th class="confluenceTh">T+6</th>
+<tr>
+<th>Event</th>
+<th>T</th>
+<th>T+1</th>
+<th>T+2</th>
+<th>T+3</th>
+<th>T+4</th>
+<th>T+5</th>
+<th>T+6</th>
 </tr>
-&#10;<tr class="odd">
-<td class="confluenceTd"><strong>BID</strong></td>
-<td class="confluenceTd">100.00</td>
-<td class="confluenceTd">100.01</td>
-<td class="confluenceTd"><br />
+&#10;<tr>
+<td><strong>BID</strong></td>
+<td>100.00</td>
+<td>100.01</td>
+<td><br />
 </td>
-<td class="confluenceTd">99.97</td>
-<td class="confluenceTd">99.98</td>
-<td class="confluenceTd">99.99</td>
-<td class="confluenceTd"><br />
+<td>99.97</td>
+<td>99.98</td>
+<td>99.99</td>
+<td><br />
 </td>
 </tr>
-<tr class="even">
-<td class="confluenceTd"><strong>ASK</strong></td>
-<td class="confluenceTd">100.02</td>
-<td class="confluenceTd"><br />
+<tr>
+<td><strong>ASK</strong></td>
+<td>100.02</td>
+<td><br />
 </td>
-<td class="confluenceTd">100.03</td>
-<td class="confluenceTd"><br />
+<td>100.03</td>
+<td><br />
 </td>
-<td class="confluenceTd"><br />
+<td><br />
 </td>
-<td class="confluenceTd"><br />
+<td><br />
 </td>
-<td class="confluenceTd">100.00</td>
+<td>100.00</td>
 </tr>
-<tr class="odd">
-<td class="confluenceTd"><strong>TRADE</strong></td>
-<td class="confluenceTd"><br />
+<tr>
+<td><strong>TRADE</strong></td>
+<td><br />
 </td>
-<td class="confluenceTd"><br />
+<td><br />
 </td>
-<td class="confluenceTd">100.02</td>
-<td class="confluenceTd"><br />
+<td>100.02</td>
+<td><br />
 </td>
-<td class="confluenceTd"><br />
+<td><br />
 </td>
-<td class="confluenceTd">100.03</td>
-<td class="confluenceTd"><br />
+<td>100.03</td>
+<td><br />
 </td>
 </tr>
 </tbody>
@@ -937,29 +937,29 @@ hasnt processed any data submitted above yet. Without any
 synchronization, bid/ask would completely conflate, and trade would
 unroll over multiple engine cycles
 
-<table class="wrapped confluenceTable">
+<table>
 <tbody>
-<tr class="header">
-<th class="confluenceTh">Event</th>
-<th class="confluenceTh">ET</th>
-<th class="confluenceTh">ET+1</th>
+<tr>
+<th>Event</th>
+<th>ET</th>
+<th>ET+1</th>
 </tr>
-&#10;<tr class="odd">
-<td class="confluenceTd"><strong>BID</strong></td>
-<td class="confluenceTd">99.99</td>
-<td class="confluenceTd"><br />
+&#10;<tr>
+<td><strong>BID</strong></td>
+<td>99.99</td>
+<td><br />
 </td>
 </tr>
-<tr class="even">
-<td class="confluenceTd"><strong>ASK</strong></td>
-<td class="confluenceTd">100.00</td>
-<td class="confluenceTd"><br />
+<tr>
+<td><strong>ASK</strong></td>
+<td>100.00</td>
+<td><br />
 </td>
 </tr>
-<tr class="odd">
-<td class="confluenceTd"><strong>TRADE</strong></td>
-<td class="confluenceTd">100.02</td>
-<td class="confluenceTd">100.03</td>
+<tr>
+<td><strong>TRADE</strong></td>
+<td>100.02</td>
+<td>100.03</td>
 </tr>
 </tbody>
 </table>
@@ -975,33 +975,33 @@ had a huge delay and hasn't processed any data submitted above.  With
 proper barrier synchronizations the engine cycles would look like this
 under the same conditions:
 
-<table class="wrapped confluenceTable">
+<table>
 <tbody>
-<tr class="header">
-<th class="confluenceTh">Event</th>
-<th class="confluenceTh">ET</th>
-<th class="confluenceTh">ET+1</th>
-<th class="confluenceTh">ET+2</th>
+<tr>
+<th>Event</th>
+<th>ET</th>
+<th>ET+1</th>
+<th>ET+2</th>
 </tr>
-&#10;<tr class="odd">
-<td class="confluenceTd"><strong>BID</strong></td>
-<td class="confluenceTd">100.01</td>
-<td class="confluenceTd">99.99</td>
-<td class="confluenceTd"><br />
+&#10;<tr>
+<td><strong>BID</strong></td>
+<td>100.01</td>
+<td>99.99</td>
+<td><br />
 </td>
 </tr>
-<tr class="even">
-<td class="confluenceTd"><strong>ASK</strong></td>
-<td class="confluenceTd">100.03</td>
-<td class="confluenceTd"><br />
+<tr>
+<td><strong>ASK</strong></td>
+<td>100.03</td>
+<td><br />
 </td>
-<td class="confluenceTd">100.00</td>
+<td>100.00</td>
 </tr>
-<tr class="odd">
-<td class="confluenceTd"><strong>TRADE</strong></td>
-<td class="confluenceTd">100.02</td>
-<td class="confluenceTd">100.03</td>
-<td class="confluenceTd"><br />
+<tr>
+<td><strong>TRADE</strong></td>
+<td>100.02</td>
+<td>100.03</td>
+<td><br />
 </td>
 </tr>
 </tbody>
@@ -1021,45 +1021,45 @@ at time T+4 until after T+6.  The engine would be able to process all
 data at time T+1, T+2, T+3 and T+6, leading to this sequence of engine
 cycles.  The equivalent "wire time" is denoted in parenthesis
 
-<table class="wrapped confluenceTable">
+<table>
 <tbody>
-<tr class="header">
-<th class="confluenceTh">Event</th>
-<th class="confluenceTh">ET (T+1)</th>
-<th class="confluenceTh">ET+1 (T+2)</th>
-<th class="confluenceTh">ET+2 (T+3)</th>
-<th class="confluenceTh">ET+3 (T+5)</th>
-<th class="confluenceTh">ET+4 (T+6)</th>
+<tr>
+<th>Event</th>
+<th>ET (T+1)</th>
+<th>ET+1 (T+2)</th>
+<th>ET+2 (T+3)</th>
+<th>ET+3 (T+5)</th>
+<th>ET+4 (T+6)</th>
 </tr>
-&#10;<tr class="odd">
-<td class="confluenceTd"><strong>BID</strong></td>
-<td class="confluenceTd">100.01</td>
-<td class="confluenceTd"><br />
+&#10;<tr>
+<td><strong>BID</strong></td>
+<td>100.01</td>
+<td><br />
 </td>
-<td class="confluenceTd">99.97</td>
-<td class="confluenceTd">99.99</td>
-<td class="confluenceTd"><br />
+<td>99.97</td>
+<td>99.99</td>
+<td><br />
 </td>
 </tr>
-<tr class="even">
-<td class="confluenceTd"><strong>ASK</strong></td>
-<td class="confluenceTd">100.02</td>
-<td class="confluenceTd">100.03</td>
-<td class="confluenceTd"><br />
+<tr>
+<td><strong>ASK</strong></td>
+<td>100.02</td>
+<td>100.03</td>
+<td><br />
 </td>
-<td class="confluenceTd"><br />
+<td><br />
 </td>
-<td class="confluenceTd">100.00</td>
+<td>100.00</td>
 </tr>
-<tr class="odd">
-<td class="confluenceTd"><strong>TRADE</strong></td>
-<td class="confluenceTd"><br />
+<tr>
+<td><strong>TRADE</strong></td>
+<td><br />
 </td>
-<td class="confluenceTd">100.02</td>
-<td class="confluenceTd"><br />
+<td>100.02</td>
+<td><br />
 </td>
-<td class="confluenceTd">100.03</td>
-<td class="confluenceTd"><br />
+<td>100.03</td>
+<td><br />
 </td>
 </tr>
 </tbody>
