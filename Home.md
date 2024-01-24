@@ -838,59 +838,15 @@ current engine cycle.
 When consuming data from input adapters there are three choices on how
 one can consume the data:
 
-<table class="wrapped confluenceTable">
-<tbody>
-<tr class="header">
-<th class="confluenceTh">PushMode</th>
-<th class="confluenceTh">EngineMode</th>
-<th class="confluenceTh">Description</th>
-</tr>
-&#10;<tr class="odd">
-<td class="confluenceTd"><strong>LAST_VALUE</strong></td>
-<td class="confluenceTd">Simulation</td>
-<td class="confluenceTd">all ticks from input source with duplicate
-timestamps ( on the same timeseries ) will tick once with the last value
-on a given timestamp</td>
-</tr>
-<tr class="even">
-<td class="confluenceTd"><br />
-</td>
-<td class="confluenceTd">Realtime</td>
-<td class="confluenceTd">all ticks that occurred since previous engine
-cycle will collapse / conflate to the latest value</td>
-</tr>
-<tr class="odd">
-<td class="confluenceTd"><strong>NON_COLLAPSING</strong></td>
-<td class="confluenceTd">Simulation</td>
-<td class="confluenceTd"><p>all ticks from input source with duplicate
-timestamps ( on the same timeseries ) will tick once per engine
-cycle</p>
-<p>subsequent cycles will execute with the same time</p></td>
-</tr>
-<tr class="even">
-<td class="confluenceTd"><br />
-</td>
-<td class="confluenceTd">Realtime</td>
-<td class="confluenceTd">all ticks that occurred since previous engine
-cycle will be ticked across subsequent engine cycles as fast as
-possible</td>
-</tr>
-<tr class="odd">
-<td class="confluenceTd"><strong>BURST</strong></td>
-<td class="confluenceTd">Simulation</td>
-<td class="confluenceTd">all ticks from input source with duplicate
-timestamps ( on the same timeseries ) will tick once with a list of all
-values</td>
-</tr>
-<tr class="even">
-<td class="confluenceTd"><br />
-</td>
-<td class="confluenceTd">Realtime</td>
-<td class="confluenceTd">all ticks that occurred since previous engine
-cycle will tick once with a list of all the values</td>
-</tr>
-</tbody>
-</table>
+| PushMode       | EngineMode | Description |
+| :-------       | :--------- | :---------- |
+| **LAST_VALUE** | Simulation | all ticks from input source with duplicate timestamps ( on the same timeseries ) will tick once with the last value on a given timestamp |
+| &nbsp;         | Realtime   | all ticks that occurred since previous engine cycle will collapse / conflate to the latest value |
+| **NON_COLLAPSING** | Simulation | all ticks from input source with duplicate timestamps ( on the same timeseries ) will tick once per engine cycle. subsequent cycles will execute with the same time |
+| &nbsp;         | Realtime | all ticks that occurred since previous engine cycle will be ticked across subsequent engine cycles as fast as possible |
+| **BURST**      | Simulation | all ticks from input source with duplicate timestamps ( on the same timeseries ) will tick once with a list of all values |
+| &nbsp;         | Realtime | all ticks that occurred since previous engine cycle will tick once with a list of all the values |
+
 
 ### Realtime Group Event Synchronization
 
