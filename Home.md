@@ -116,7 +116,7 @@ of a csp.node that demonstrates many of the features.  Keep in mind that
 nodes will execute repeatedly as inputs tick with new data.  They may (
 or may not ) generate an output as a result of an input tick
 
-``` py
+```python
 @csp.node
 def demo_node( n : int, xs : ts[ float ], ys : ts[ float ] ) -> ts[ float ]:
 
