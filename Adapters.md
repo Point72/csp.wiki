@@ -43,10 +43,23 @@ topics.
 ### API
 
 ```python
-KafkaAdapterManager( broker, start_offset : typing.Union[KafkaStartOffset,timedelta,datetime] = None, 
-                     group_id : str = None, group_id_prefix : str = '', max_threads = 100, max_queue_size = 1000000,
-                     auth = False, security_protocol = 'SASL_SSL', sasl_kerberos_keytab = '', sasl_kerberos_principal = '', ssl_ca_location = '', sasl_kerberos_service_name = 'kafka',
-                     rd_kafka_conf_options = None, debug : bool = False, poll_timeout : timedelta = timedelta(seconds=1)):
+KafkaAdapterManager(
+    broker,
+    start_offset: typing.Union[KafkaStartOffset,timedelta,datetime] = None, 
+    group_id: str = None,
+    group_id_prefix: str = '',
+    max_threads=100,
+    max_queue_size=1000000,
+    auth=False,
+    security_protocol='SASL_SSL',
+    sasl_kerberos_keytab='',
+    sasl_kerberos_principal='',
+    ssl_ca_location='',
+    sasl_kerberos_service_name='kafka',
+    rd_kafka_conf_options=None,
+    debug: bool = False,
+    poll_timeout: timedelta = timedelta(seconds=1)
+):
 ```
 
 -   **`broker`**: name of the Kafka broker, such
@@ -107,7 +120,16 @@ Once you have an `KafkaAdapterManager` object and a `MsgMapper` object, you
 can subscribe to topics using the following method:
 
 ```python
-KafkaAdapterManager.subscribe(ts_type: type, msg_mapper: MsgMapper, topic : str, key = None, field_map : typing.Union[dict,str] = None, meta_field_map: dict = None, push_mode: csp.PushMode = csp.PushMode.LAST_VALUE, adjust_out_of_order_time: bool = False):
+KafkaAdapterManager.subscribe(
+  ts_type: type,
+  msg_mapper: MsgMapper,
+  topic: str,
+  key=None,
+  field_map: typing.Union[dict,str] = None,
+  meta_field_map: dict = None,
+  push_mode: csp.PushMode = csp.PushMode.LAST_VALUE,
+  adjust_out_of_order_time: bool = False
+):
 ```
 
 -   **`ts_type`**: the timeseries type you want to get the data on. This
@@ -140,7 +162,13 @@ KafkaAdapterManager.subscribe(ts_type: type, msg_mapper: MsgMapper, topic : str,
 Similarly, you can publish on topics using the following method:
 
 ```python
-KafkaAdapterManager.publish(msg_mapper: MsgMapper, topic : str, key : str, x:ts['T'], field_map : typing.Union[dict,str] = None):
+KafkaAdapterManager.publish(
+  msg_mapper: MsgMapper,
+  topic: str,
+  key: str,
+  x: ts['T'],
+  field_map: typing.Union[dict,str] = None
+):
 ```
 
 -   **`msg_mapper`**: same as above
