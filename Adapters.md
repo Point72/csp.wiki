@@ -1,7 +1,4 @@
-# Adapters
-
-
-## Intro
+# Intro
 
 To get various data sources into and out of the graph, various Input and
 Output Adapters are available, such as CSV, Parquet, and database
@@ -31,7 +28,7 @@ connection, etc ) and provided data to individual adapters.
 Note that adapters can be quickly written and prototyped in python, and
 if needed can be moved to a c+ implementation for more efficiency.
 
-## Kafka
+# Kafka
 
 The Kafka adapter is a user adapter to stream data from a Kafka bus as a
 reactive time series. It leverages `librdkafka` internally. 
@@ -40,7 +37,7 @@ The `KafkaAdapterManager` instance represents a single connection to a
 broker. A single connection can subscribe and/or publish to multiple
 topics.
 
-### API
+## API
 
 ```python
 KafkaAdapterManager(
@@ -90,7 +87,7 @@ KafkaAdapterManager(
 
   
 
-### MessageMapper
+## MessageMapper
 
 In order to publish or subscribe, you need to define a MsgMapper. These
 are the supported message types:
@@ -114,7 +111,7 @@ lists. To subscribe to json data with lists, simply
 subscribe using the `RawTextMessageMapper` and process the text into json
 (e.g. via json.loads).
 
-### Subscribing and Publishing
+## Subscribing and Publishing
 
 Once you have an `KafkaAdapterManager` object and a `MsgMapper` object, you
 can subscribe to topics using the following method:
@@ -179,7 +176,7 @@ KafkaAdapterManager.publish(
     how the struct gets mapped onto the published message. Note this
     dictionary is the opposite of the field_map in subscribe()
 
-### Known Issues
+## Known Issues
 
 If you are having issues, such as not getting any output or the
 application simply locking up, start by ensuring that you are logging
@@ -210,9 +207,9 @@ use principal name with case sensitive user id.
     an-example-topic: Broker: Topic authorization failed )`
     - **Resolution**: The user account does not have access to the topic
       
-## Parquet
+# Parquet
 
-### ParquetReader
+## ParquetReader
 
 The `ParquetReader` adapter is a generic user adapter to stream data from
 [Apache Parquet](https://parquet.apache.org/) files as a CSP time series.
@@ -220,7 +217,7 @@ The `ParquetReader` adapter is a generic user adapter to stream data from
 hierarchical) parquet files with all the primitive types that are
 supported by the CSP framework.
 
-#### API
+### API
 
 ```python
 ParquetReader(
@@ -243,7 +240,7 @@ ParquetReader(
 """
 ```
 
-#### Subscription
+### Subscription
 
 ```python
 def subscribe(
@@ -286,7 +283,7 @@ Parquet reader provides two subscription methods. **`subscribe`** produces
 a time series only of the rows that correspond to the given symbol,
 **`subscribe_all`**produces a time series of all rows in the parquet files.
 
-### ParquetWriter
+## ParquetWriter
 
 The ParquetWriter adapter is a generic user adapter to stream data
 from CSP time series to [Apache Parquet](https://parquet.apache.org/)
@@ -296,7 +293,7 @@ framework. Any time series of Struct objects will be flattened to
 multiple columns.
 
 
-#### Construction
+### Construction
 
 ```python
 ParquetWriter(
@@ -314,7 +311,7 @@ ParquetWriter(
     """
 ```
 
-#### Publishing
+### Publishing
 
 ```python
 def publish_struct(
@@ -352,7 +349,7 @@ corresponds to a time series that didn't tick, will have null values.
 
   
 
-#### Example of using ParquetReader and ParquetWriter
+### Example of using ParquetReader and ParquetWriter
 
 ```python
 import tempfile
