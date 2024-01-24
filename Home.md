@@ -1,5 +1,3 @@
-# CSP
-
 # Introduction
 
 CSP ( Composable Stream Processing ) is a functional-like reactive
