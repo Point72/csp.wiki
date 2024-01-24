@@ -923,4 +923,261 @@ Starttime: 2020-01-01 00:00:00
 {2020-01-01: [1,1], 2020-01-02: [2,1], 2020-01-03: [3,1]} # unique is per element
 ```
 
+### Sum
+
+-   `sum( x: ts[Union[float, np.ndarray]], interval :
+    Union[timedelta, int]=None, min_window: Union[timedelta,
+    int]=None, precise: bool=False, ignore_na: bool=True,
+    trigger: ts[object]=None, weights: ts[Union[float,
+    np.ndarray]]=None, sampler: ts[object]=None, reset:
+    ts[object]=None, recalc: ts[object]=None,
+    min_data_points: int=0 ) → ts[Union[float, np.ndarray]]:`
+    -   *Inputs:*
+        -   **x:** the time-series data. Can either be a
+            ts[Union[float, np.ndarray]] or ts[np.ndarray].
+
+        -   **interval:** the rolling interval over which to use data.
+            If unspecified or set to None, an expanding (unbounded)
+            window will be used.
+            -   if an int, represents the number of ticks to use
+            -   if a timedelta, represents the time interval to keep
+                data (non-inclusive at left endpoint)
+
+        -   **min_window:** the minimum allowable interval to use before
+            outputting data
+            -   If the interval is a timedelta then this must also be a
+                timedelta. Example: interval=60s, min_window=30s means
+                to use a 60s rolling interval with no output for the
+                first 30s.
+            -   If the interval is a tick count then this must also be a
+                tick count. Example: interval=100, min_window=50 means
+                to use a 100-tick rolling interval with no output until
+                we have 50 ticks
+            -   *By default,* the min_window is equal to the
+                interval
+
+        -   **precise:** if True we use a more numerically stable
+            implementation (Kahan) which is less efficient
+
+        -   **ignore_na:** if True, does not include any nan values in
+            the window. If false, nan values are included and will make
+            the entire window value nan.
+
+        -   **trigger:** another optional time-series which can be used
+            to externally trigger computations. Whenever the trigger
+            ticks, the given statistic will be updated and returned. 
+            -   *By default*, the trigger is the series itself.
+
+        -   **weights:** a time-series of weights for each observation
+            in x, used to calculate a weighted sum (optional).
+
+        -   **sampler:** another optional time-series which specifies
+            when x *should* tick. The behavior is as follows:
+            -   If x ticks *and *sampler ticks, then the x tick is
+                considered valid and is used.
+            -   If x ticks but sampler does not tick, then the x tick is
+                considered invalid and is ignored.
+            -   If x does not tick but sampler ticks, then the x tick is
+                considered NaN and is handled based on the ignore_na
+                flag.
+            -   *By* *default*, the sampler is the series
+                itself.
+
+        -   **reset:** another optional time-series which, when ticked,
+            will clear all data in the interval and "reset" the
+            calculation
+
+        -   recalc: another optional time-series which triggers a clean
+            recalculation of the window statistic, and in doing so
+            clears any accumulated floating-point error
+
+        -   **min_data_points**: the minimum number of valid (non-nan)
+            data points that must exist in the interval for a
+            calculation to be valid. If there are fewer than
+            min_data_point, NaN is returned.
+
+    -   *Output*: a time-series of rolling sums over the interval
+
+
+
+**Examples: Sum** 
+
+``` python
+Starttime: 2020-01-01 00:00:00
+
+1. Default behavior
+
+>> x = {2020-01-01: 1, 2020-01-02: 2, 2020-01-03: 3, 2020-01-04: nan, 2020-01-05: 5}
+>> sum(x, interval=3)
+
+{2020-01-03: 6, 2020-01-04: 5, 2020-01-05: 8}
+
+2. Including NaNs
+
+>> sum(x, interval=3, min_window=2, ignore_na=False)
+
+{2020-01-02: 3, 2020-01-03: 6, 2020-01-04: nan, 2020-01-05: nan}
+
+3. Weighted single input
+
+>> weights = {2020-01-01: 1, 2020-01-02: 2, 2020-01-04: 3}
+>> sum(x_np, interval=3, weights=weights)
+
+{2020-01-03: 11, 2020-01-04: 10, 2020-01-05: 21} # 21 = 5x3 + 3x2
+
+4. NumPy
+
+>> x_np = {2020-01-01: [1,1], 2020-01-02: [2,np.nan], 2020-01-03: [3,1]}
+>> sum(x_np, interval=3, min_window=1)
+
+{2020-01-01: [1,1], 2020-01-02: [3,1], 2020-01-03: [4,2]}
+
+5. NumPy weighted sum
+
+>> np_weights = {2020-01-01: [1,2], 2020-01-02: [2,1}
+>> sum(x_np, interval=3, min_window=1, weights=np_weights)
+
+{2020-01-01: [1,2], 2020-01-02: [5,2], 2020-01-03: [11,3]} # weights applied elementwise
+```
+
+
+
+### Product
+
+-   `prod( x: ts[Union[float, np.ndarray]], interval :
+    Union[timedelta, int]=None, min_window: Union[timedelta,
+    int]=None, ignore_na: bool=True, trigger:
+    ts[object]=None, sampler: ts[object]=None, reset:
+    ts[object]=None, recalc: ts[object]=None,
+    min_data_points: int=0 ) → ts[Union[float, np.ndarray]]:`
+    -   *Inputs:*
+        -   **x:** the time-series data
+        -   **interval:** the rolling interval over which to use data.
+            If unspecified or set to None, an expanding (unbounded)
+            window will be used.
+            -   if an int, represents the number of ticks to use
+            -   if a timedelta, represents the time interval to keep
+                data (non-inclusive at left endpoint)
+        -   **min_window:** the minimum allowable interval to use before
+            outputting data
+            -   If the interval is a timedelta then this must also be a
+                timedelta. Example: interval=60s, min_window=30s means
+                to use a 60s rolling interval with no output for the
+                first 30s.
+            -   If the interval is a tick count then this must also be a
+                tick count. Example: interval=100, min_window=50 means
+                to use a 100-tick rolling interval with no output until
+                we have 50 ticks
+            -   *By default,* the min_window is equal to the
+                interval
+        -   **ignore_na:** if True, does not include any nan values in
+            the window. If false, nan values are included and will make
+            the entire window value nan.
+        -   **trigger:** another optional time-series which can be used
+            to externally trigger computations. Whenever the trigger
+            ticks, the given statistic will be updated and returned. 
+            -   *By default*, the trigger is the series itself.
+        -   **sampler:** another optional time-series which specifies
+            when x *should* tick. The behavior is as follows:
+            -   If x ticks *and *sampler ticks, then the x tick is
+                considered valid and is used.
+            -   If x ticks but sampler does not tick, then the x tick is
+                considered invalid and is ignored.
+            -   If x does not tick but sampler ticks, then the x tick is
+                considered NaN and is handled based on the ignore_na
+                flag.
+            -   *By* *default*, the sampler is the series
+                itself.
+        -   **reset:** another optional time-series which, when ticked,
+            will clear all data in the interval and "reset" the
+            calculation
+        -   recalc: another optional time-series which triggers a clean
+            recalculation of the window statistic, and in doing so
+            clears any accumulated floating-point error
+        -   **min_data_points**: the minimum number of valid (non-nan)
+            data points that must exist in the interval for a
+            calculation to be valid. If there are fewer than
+            min_data_point, NaN is returned.
+
+    -   *Output*: a time-series of rolling products over the interval.
+        The computation is unstable for large products and windows.
+
+
+
+**Examples: Product** 
+
+``` python
+Starttime: 2020-01-01 00:00:00
+
+1. Default behavior
+
+>> x = {2020-01-01: 1, 2020-01-02: 2, 2020-01-03: 3, 2020-01-04: nan, 2020-01-05: 5}
+>> prod(x, interval=3, min_window=2, ignore_na=True)
+
+{2020-01-02: 2, 2020-01-03: 6 2020-01-04: 6, 2020-01-05: 15}
+
+2. NumPy
+
+>> x_np = {2020-01-01: [1,2], 2020-01-02: [3,4], 2020-01-03: [5,6]}
+>> prod(x_np, 3, 2)
+
+{2020-01-02: [3,8], 2020-01-03: [15,24]}
+```
+
+### First
+
+-   `first( x: ts[Union[float, np.ndarray]], interval :
+    Union[timedelta, int]=None, min_window: Union[timedelta,
+    int]=None, trigger: ts[object]=None, sampler:
+    ts[object]=None, reset: ts[object]=None, min_data_points:
+    int=0, ignore_na: bool=True ) → ts[Union[float,
+    np.ndarray]]:`
+    -   *Inputs*
+        -   **x:** the time-series data
+        -   **interval:** the rolling interval over which to use data.
+            If unspecified or set to None, an expanding (unbounded)
+            window will be used.
+            -   if an int, represents the number of ticks to use
+            -   if a timedelta, represents the time interval to keep
+                data (non-inclusive at left endpoint)
+        -   **min_window:** the minimum allowable interval to use before
+            outputting data
+            -   If the interval is a timedelta then this must also be a
+                timedelta. Example: interval=60s, min_window=30s means
+                to use a 60s rolling interval with no output for the
+                first 30s.
+            -   If the interval is a tick count then this must also be a
+                tick count. Example: interval=100, min_window=50 means
+                to use a 100-tick rolling interval with no output until
+                we have 50 ticks
+            -   *By default,* the min_window is equal to the
+                interval
+        -   **trigger:** another optional time-series which can be used
+            to externally trigger computations. Whenever the trigger
+            ticks, the given statistic will be updated and returned. 
+            -   *By default*, the trigger is the series itself.
+        -   **sampler:** another optional time-series which specifies
+            when x *should* tick. The behavior is as follows:
+            -   If x ticks *and *sampler ticks, then the x tick is
+                considered valid and is used.
+            -   If x ticks but sampler does not tick, then the x tick is
+                considered invalid and is ignored.
+            -   If x does not tick but sampler ticks, then the x tick is
+                considered NaN and is handled based on the ignore_na
+                flag.
+            -   *By* *default*, the sampler is the series
+                itself.
+        -   **reset:** another optional time-series which, when ticked,
+            will clear all data in the interval and "reset" the
+            calculation
+        -   **min_data_points**: the minimum number of valid (non-nan)
+            data points that must exist in the interval for a
+            calculation to be valid. If there are fewer than
+            min_data_point, NaN is returned.
+        -   **ignore_na:** if *True*, will return the first non-nan
+            value in the window. If *False*, will return the first value
+            in the window
+
+    -   *Output*: a time-series of the earliest (non-nan) value still
+        within the given interval
 
