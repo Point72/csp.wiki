@@ -48,3 +48,8 @@ series data over rolling windows.
     1.  **`cross_sectional`**: receive all data within the current window for a cross-sectional calculation
 
 
+# **Getting started**
+
+## **Introduction**
+
+
