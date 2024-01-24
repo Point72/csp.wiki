@@ -52,4 +52,14 @@ series data over rolling windows.
 
 ## **Introduction**
 
+The `csp.stats`  library provides rolling window calculations on time
+series data in csp. The goal of the library is to provide a uniform,
+robust interface for statistical calculations in csp. Each computation
+is a `csp.graph`  which consists of one or more nodes that perform a
+given computation. Users can treat these graphs as a "black box" with
+specified inputs and outputs as provided in the API reference. Example
+statistics graphs for *mean* and *standard deviation* are provided below
+to give a rough idea of how the graphs work.
+
+
 
