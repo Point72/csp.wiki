@@ -89,7 +89,7 @@ csp namespace when importing csp.  These are all graph-time constructs
 -   **csp.print( tag : str, x : ts\['T'\] )**  
     -   will print ( using python print() ) the time, tag and value of x
         for every tick of x
--   ****csp.log( level : int, tag : str, x : ts\['T'**\], logger:
+-   **csp.log( level : int, tag : str, x : ts\['T'**\], logger:
     typing.Optional\[logging.Logger\] = None, logger_tz: object = None, 
     use_thread: bool = False)**  
     -   similar to csp.print, this will log ticks using the logger on
