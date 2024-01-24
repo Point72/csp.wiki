@@ -9,22 +9,22 @@ csp namespace when importing csp.  These are all graph-time constructs
 
 ### Adapters
 
--   **csp.timer( interval : timedelta, value : '~T'  = True,
-    allow_deviation : bool = False )**
+-   **`csp.timer( interval : timedelta, value : '~T'  = True,
+    allow_deviation : bool = False )`**
     -   This will create a repeating timer edge that will tick on the
-        given timedelta with the given value ( value defaults to True,
-        returning a ts\[bool\] )
-        -   **interval **how often to tick value
-        -   **value** the actual value that will tick every interval (
-            defaults to the value "True" )
-        -   **allow_deviation** When running in realtime the engine will
+        given `timedelta` with the given value ( value defaults to `True`,
+        returning a `ts[bool]` )
+        -   **`interval`** how often to tick value
+        -   **`value`** the actual value that will tick every interval (
+            defaults to the value `True` )
+        -   **`allow_deviation`** When running in realtime the engine will
             ensure timers execute exactly when they requested on their
             intervals.  If your engine begins to lag, timers will still
             execute at the expected time "in the past" as the engine
-            catches up ( imagine having a csp.timer fire every 1/2
+            catches up ( imagine having a `csp.timer` fire every 1/2
             second but the engine becomes delayed for 1 second.  By
             default the half seconds will still execute until time
-            catches up to wallclock ).  When allow_deviation is True,
+            catches up to wallclock ).  When `allow_deviation` is `True`,
             and the engine is in realtime mode, subsequent timers will
             always be scheduled from the current wallclock + interval,
             so they wont end up lagging behind at the expensive of the
@@ -32,13 +32,13 @@ csp namespace when importing csp.  These are all graph-time constructs
 
   
 
--   **csp.const( value : '~T', delay : timedelta = timedelta() )**
+-   **`csp.const( value : '~T', delay : timedelta = timedelta() )`**
     -   This will create an edge that ticks one time with the value
         provided.  By default this will tick at the start of the engine,
         delta can be provided to delay the tick
 
 
--   **csp.curve( typ : 'T', data : typing.Union\[list, tuple\] )**
+-   **`csp.curve( typ : 'T', data : typing.Union[list, tuple] )`**
     -   This allows you to convert a list of non-csp data into a ticking
         edge in csp:
         -   **typ** is the type of the value of the data of this edge
@@ -51,10 +51,9 @@ csp namespace when importing csp.  These are all graph-time constructs
             value) where timedelta will be the offset from the engine's
             starttime.
 
-<!-- -->
 
--   **csp.add_graph_output( key : object, input : ts\[ 'T' \],
-    tick_count : int = -1, tick_history : timedelta = timedelta() )**  
+-   **`csp.add_graph_output( key : object, input : ts[ 'T' ],
+    tick_count : int = -1, tick_history : timedelta = timedelta() )`**  
     -   This allows you to connect an edge as a "graph output".  All
         edges added as outputs will be returned to the caller from
         csp.run as a dictionary of **key** : \[(datetime, value)\] (
