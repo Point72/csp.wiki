@@ -210,5 +210,222 @@ use principal name with case sensitive user id.
     an-example-topic: Broker: Topic authorization failed )`
     - **Resolution**: The user account does not have access to the topic
       
+## Parquet
+
+### ParquetReader
+
+The `ParquetReader` adapter is a generic user adapter to stream data from
+[Apache Parquet](https://parquet.apache.org/) files as a CSP time series.
+`ParquetReader` adapter supports only flat (non
+hierarchical) parquet files with all the primitive types that are
+supported by the CSP framework.
+
+#### API
+
+```python
+ParquetReader(
+  self,
+  filename_or_list,
+  symbol_column=None,
+  time_column=None,
+  tz=None
+):
+    """
+    :param filename_or_list: The specifier of the file/files to be read. Can be either:
+       - Instance of str, in which case it's interpreted os a path of single file to be read
+       - A callable, in which case it's interpreted as a generator function that will be called like f(starttime, endtime) where starttime and endtime
+         are the start and end times of the current engine run. It's expected to generate a sequence of filenames to read.
+       - Iterable container, for example a list of files to read
+    :param symbol_column: An optional parameter that specifies the name of the symbol column if the file if there is any
+    :param time_column: A mandatory specification of the time column name in the parquet files. This column will be used to inject the row values
+      from parquet at the given timestamps.
+    :param tz: The pytz timezone of the timestamp column, should only be provided if the time_column in parquet file doesn't have tz info.
+"""
+```
+
+### Subscription
+
+```python
+def subscribe(
+    self,
+    symbol,
+    typ,
+    field_map=None,
+    push_mode: csp.PushMode = csp.PushMode.NON_COLLAPSING
+):
+    """Subscribe to the rows corresponding to a given symbol
+    This form of subscription can be used only if non empty symbol_column was supplied during ParquetReader construction.
+    :param symbol: The symbol to subscribe to, for example 'AAPL'
+    :param typ: The type of the CSP time series subscription. Can either be a primitive type like int or alternatively a type
+    that inherits from csp.Struct, in which case each instance of the struct will be constructed from the matching file columns.
+    :param field_map: A map of the fields from parquet columns for the CSP time series. If typ is a primitive, then field_map should be
+    a string specifying the column name, if typ is a csp Struct then field_map should be a str->str dictionary of the form
+    {column_name:struct_field_name}. For stucts field_map can be omitted in which case we expect a one to one match between the given Struct
+    fields and the parquet files columns.
+    :param push_mode: A push mode for the output adapter
+    """
+
+def subscribe_all(
+    self,
+    typ,
+    field_map=None,
+    push_mode: csp.PushMode = csp.PushMode.NON_COLLAPSING
+):
+    """Subscribe to all rows of the input files.
+    :param typ: The type of the CSP time series subscription. Can either be a primitive type like int or alternatively a type
+    that inherits from csp.Struct, in which case each instance of the struct will be constructed from the matching file columns.
+    :param field_map: A map of the fields from parquet columns for the CSP time series. If typ is a primitive, then field_map should be
+    a string specifying the column name, if typ is a csp Struct then field_map should be a str->str dictionary of the form
+    {column_name:struct_field_name}. For stucts field_map can be omitted in which case we expect a one to one match between the given Struct
+    fields and the parquet files columns.
+    :param push_mode: A push mode for the output adapter
+    """
+```
+
+Parquet reader provides two subscription methods. **`subscribe`** produces
+a time series only of the rows that correspond to the given symbol,
+**`subscribe_all`**produces a time series of all rows in the parquet files.
+
+### ParquetWriter
+
+The ParquetWriter adapter is a generic user adapter to stream data
+from CSP time series to [Apache Parquet](https://parquet.apache.org/)
+files. `ParquetWriter` adapter supports only flat (non hierarchical)
+parquet files with all the primitive types that are supported by the CSP
+framework. Any time series of Struct objects will be flattened to
+multiple columns.
+
+
+#### Construction
+
+```python
+ParquetWriter(
+    self,
+    file_name: Optional[str],
+    timestamp_column_name,
+    config: Optional[ParquetOutputConfig] = None,
+    filename_provider: Optional[csp.ts[str]] = None
+):
+    """
+    :param file_name: The path of the output parquet file name. Must be provided if no filename_provider specified. If both file_name and filename_provider are specified then file_name will be used as the initial output file name until filename_provider provides a new file name.
+    :param timestamp_column_name: Required field, if None is provided then no timestamp will be written.
+    :param config: Optional configuration of how the file should be written (such as compression, block size,... ).
+    :param filename_provider: An optional time series that provides a times series of file paths. When a filename_provider time series provides a new file path, the previous open file name will be closed and all subsequent data will be written to the new file provided by the path. This enable partitioning and splitting the data based on time.
+    """
+```
+
+#### Publishing
+
+```python
+def publish_struct(
+    self,
+    value: ts[csp.Struct],
+    field_map: Dict[str, str] = None
+):
+    """Publish a time series of csp.Struct objects to file
+
+    :param value: The time series of Struct objects that should be published.
+    :param field_map: An optional dict str->str of the form {struct_field_name:column_name} that maps the names of the 
+    structure fields to the column names to which the values should be written. If the field_map is non None, then only
+    the fields that are specified in the field_map will be written to file. If field_map is not provided then all fields
+    of a structure will be written to columns that match exactly the field_name.
+    """
+
+def publish(
+    self,
+    column_name,
+    value: ts[object]
+):
+    """Publish a time series of primitive type to file
+    :param column_name: The name of the parquet file column to which the data should be written to
+    :param value: The time series that should be published
+    """
+```
+
+Parquet writer provides two publishing methods. **`publish_struct`** is
+used to publish time series of **`csp.Struct`** objects
+while **`publish`** is used to publish primitive time series. The columns
+in the written parquet file is a union of all columns that were
+published (the order is preserved). A new row is written to parquet file
+whenever any of the inputs ticks. For the given row, any column that
+corresponds to a time series that didn't tick, will have null values.
+
+  
+
+#### Example of using ParquetReader and ParquetWriter
+
+```python
+import tempfile
+from datetime import datetime, timedelta
+
+import csp
+from csp.adapters.parquet import ParquetOutputConfig, ParquetReader, ParquetWriter
+
+
+class Dummy(csp.Struct):
+    int_val: int
+    float_val: float
+
+
+@csp.graph
+def write_struct(file_name: str):
+    st = datetime(2020, 1, 1)
+
+    curve = csp.curve(Dummy, [(st + timedelta(seconds=1), Dummy(int_val=1, float_val=1.0)),
+                              (st + timedelta(seconds=2), Dummy(int_val=2, float_val=2.0)),
+                              (st + timedelta(seconds=3), Dummy(int_val=3, float_val=3.0))])
+    writer = ParquetWriter(file_name=file_name, timestamp_column_name='csp_time',
+                           config=ParquetOutputConfig(allow_overwrite=True))
+    writer.publish_struct(curve)
+
+
+@csp.graph
+def write_series(file_name: str):
+    st = datetime(2020, 1, 1)
+
+    curve_int = csp.curve(int, [(st + timedelta(seconds=i), i * 5) for i in range(10)])
+    curve_str = csp.curve(str, [(st + timedelta(seconds=i), f'str_{i}') for i in range(10)])
+    writer = ParquetWriter(file_name=file_name, timestamp_column_name='csp_time',
+                           config=ParquetOutputConfig(allow_overwrite=True))
+    writer.publish('int_vals', curve_int)
+    writer.publish('str_vals', curve_str)
+
+
+@csp.graph
+def writer_graph(struct_file_name: str, series_file_name: str):
+    write_struct(struct_file_name)
+    write_series(series_file_name)
+
+
+@csp.graph
+def reader_graph(series_file_name: str):
+    reader = ParquetReader(series_file_name, time_column='csp_time')
+    csp.print('Read as struct', reader.subscribe_all(Dummy))
+    csp.print('Read as single int column', reader.subscribe_all(int, 'int_val'))
+    csp.print('Read as single float column', reader.subscribe_all(float, 'float_val'))
+
+
+if __name__ == '__main__':
+    with tempfile.NamedTemporaryFile(suffix='.parquet') as struct_file:
+        struct_file.file.close()
+        with tempfile.NamedTemporaryFile(suffix='.parquet') as series_file:
+            series_file.file.close()
+            g = csp.run(writer_graph, struct_file.name, series_file.name,
+                        starttime=datetime(2020, 1, 1), endtime=timedelta(minutes=1))
+            g = csp.run(reader_graph, struct_file.name,
+                        starttime=datetime(2020, 1, 1), endtime=timedelta(minutes=1))
+
+
+```
+
+  
+
+  
+
+  
+
+  
+
+  
 
 
