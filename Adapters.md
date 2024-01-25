@@ -417,6 +417,90 @@ if __name__ == '__main__':
 
   
 
+# DBReader
+
+The DBReader adapter is a generic user adapter to stream data from a
+database as a reactive time series.  It leverages sqlalchemy internally
+in order to be able to access various DB backends. 
+
+Please refer to
+the <a href="https://docs.sqlalchemy.org/en/13/core/tutorial.html"
+rel="nofollow">SQLAlchemy Docs</a> for information on how to create
+sqlalchemy connections.
+
+The DBReader instance represents a single connection to a database. 
+From a single reader you can subscribe to various streams, either the
+entire stream of data ( which would basically represent the result of a
+single join ) or if a symbol column is declared, subscribe by symbol
+which will then demultiplex rows to the right adapter.
+
+## API
+
+```python
+DBReader( self, connection, time_accessor, table_name=None, schema_name=None, query=None, symbol_column=None, constraint=None):
+        """
+        :param connection: sqlalchemy engine or (already connected) connection object.
+        :param time_accessor: TimeAccessor object
+        :param table_name: name of table in database as a string
+        :param query: either string query or sqlalchemy query object. Ex: "select * from users"
+        :param symbol_column: name of symbol column in table as a string
+        :param constraint: additional sqlalchemy constraints for query. Ex: constraint = db.text( 'PRICE>:price' ).bindparams( price = 100.0 )
+        """
+```
+
+-   **connection** : seqlalchemy engine or existing connection object.
+-   **time_accessor** : see below
+-   **table_name** : either table or query is required.  If passing a
+    table_name then this table will be queried against for subscribe
+    calls
+-   **query** : ( optional ) if table isnt supplied user can provide a
+    direct query string or sqlalchemy query object.  This is useful if
+    you want to run a join call.  For basic single-table queries passing
+    table_name is preferred
+-   **symbol_column** : (optional) in order to be able to demux rows by
+    some column, pass symbol_column.  Example case for this is if
+    database has data stored for many symbols in a single table, and you
+    want to have a timeseries tick per symbol.
+-   **constraint** : ( optional ) additional sqlalchemy constraints for
+    query. Ex: constraint = db.text( 'PRICE\>:price' ).bindparams( price
+    = 100.0 )
+
+## TimeAccessor
+
+All data fed into CSP must be time based.  `TimeAccessor` is a helper
+class that defines how to extract timestamp information from the results
+of the data.  Users can define their own `TimeAccessor` implementation or
+use pre-canned ones:
+
+-   `TimestampAccessor( self, time_column, tz=None)` - use this if
+    there exists a single datetime column already.  provide the column
+    name and optionally the timezone of the column ( if its
+    timezone-less in the db )
+-   `DateTimeAccessor(self, date_column, time_column, tz=None)` - use
+    this if there are two separate columns for date and time, this
+    accessor will combine the two columns to create a single
+    datetime.  optionally pass tz if time column is timezone-less in the
+    db
+
+User implementations would have to extend `TimeAccessor` interface.  In
+addition to defining how to convert db columsn to timestamps, accessors
+are also used to augment the query to limit the data for the graph's
+start → end times
+
+Once you have a DBReader object created, you can subscribe to
+time_series from it using the following methods:
+
+-   `subscribe( self, symbol, typ, field_map=None)`
+-   `subscribe_all(self, typ, field_map=None)`
+
+Both of these calls expect `typ` to be a `csp.Struct` type. 
+`field_map` is a dictionary of `{ db_column : struct_column }` mappings that
+define how to map the database column names to the fields on the struct.
+
+`subscribe` is used to subscribe to a stream for the given symbol (symbol_column is required when creating DBReader )
+
+`subscribe_all` is used to retrieve all the data resulting from the request as a single timeseries.
+
   
 
   
