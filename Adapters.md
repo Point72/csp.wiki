@@ -1437,7 +1437,7 @@ csp.run(my_graph, starttime=datetime.utcnow(), endtime=timedelta(seconds=10), re
 Do note that realtime adapters will only run in realtime engines ( note
 the realtime=True argument to csp.run )
 
-# Output Adapters
+## Output Adapters
 
 Output adapters are used to define graph outputs, and they differ from
 input adapters in a number of important ways. Output adapters also
