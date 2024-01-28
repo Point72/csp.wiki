@@ -21,14 +21,10 @@ adapters or in realtime mode using realtime input adapters.
 
 # Roadmap
 
-**Adapters**
-- Redis
-- Slack
-
-**Extensions**
+- Redis Adapter
+- Slack Adapter
 - csp-gateway: Application development framework, built with [FastAPI](https://fastapi.tiangolo.com) and [Perspective](https://github.com/finos/perspective)
-
-**Other**
 - Interactive graph viewer
+- Sympy integration
 
 
