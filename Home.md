@@ -1,6 +1,6 @@
 `csp` ("Composable Stream Processing") is a functional-like reactive
 language that makes time-series stream processing simple to do.  The
-main reactive engine is a c++ based engine which has been exposed to
+main reactive engine is a C++ based engine which has been exposed to
 python ( other languages may optionally be extended in future versions
 ). `csp` applications define a connected graph of components using a
 declarative language (which is essentially python).  Once a graph is
