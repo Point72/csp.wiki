@@ -21,10 +21,11 @@ adapters or in realtime mode using realtime input adapters.
 
 # Roadmap
 
-- Redis Adapter
-- Slack Adapter
+- Redis Pub/Sub Adapter with [Redis-plus-plus](https://github.com/sewenew/redis-plus-plus)
+- [uWebsockets](https://github.com/uNetworking/uWebSockets) adapter
+- Slack Adapter with [python-slack-sdk](https://github.com/slackapi/python-slack-sdk)
 - csp-gateway: Application development framework, built with [FastAPI](https://fastapi.tiangolo.com) and [Perspective](https://github.com/finos/perspective)
-- Interactive graph viewer
-- Sympy integration
+- Interactive graph viewer, both standalone and viewable in Jupyter
+- Sympy integration via [`lambdify`](https://docs.sympy.org/latest/modules/utilities/lambdify.html)
 
 
