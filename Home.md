@@ -16,7 +16,8 @@ adapters or in realtime mode using realtime input adapters.
 - [2. Statistics Nodes (csp.stats)](https://github.com/Point72/csp/wiki/2.-Statistics-Nodes-(csp.stats))
 - [3. Adapters](https://github.com/Point72/csp/wiki/3.-Adapters)
 - [4. Dynamic Graphs](https://github.com/Point72/csp/wiki/4.-Dynamic-Graphs)
-- [5. Profiler](https://github.com/Point72/csp/wiki/5.-Profiler)
+- [5. csp.Struct](https://github.com/Point72/csp/wiki/5.-csp.Struct)
+- [6. Profiler](https://github.com/Point72/csp/wiki/6.-Profiler)
 
 
 # Roadmap
