@@ -34,7 +34,7 @@ For **contributions**, please see our [developer documentation](https://github.c
 - [uWebsockets](https://github.com/uNetworking/uWebSockets) adapter
 - Slack Adapter with [python-slack-sdk](https://github.com/slackapi/python-slack-sdk)
 - csp-gateway: Application development framework, built with [FastAPI](https://fastapi.tiangolo.com) and [Perspective](https://github.com/finos/perspective)
-- Interactive graph viewer, both standalone and viewable in Jupyter
+- Interactive graph viewer, both standalone and viewable in Jupyter (with something like [ipydagred3](https://github.com/timkpaine/ipydagred3))
 - Sympy integration via [`lambdify`](https://docs.sympy.org/latest/modules/utilities/lambdify.html)
 
 
