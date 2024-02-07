@@ -18,6 +18,7 @@ adapters or in realtime mode using realtime input adapters.
 - [4. Dynamic Graphs](https://github.com/Point72/csp/wiki/4.-Dynamic-Graphs)
 - [5. csp.Struct](https://github.com/Point72/csp/wiki/5.-csp.Struct)
 - [6. Profiler](https://github.com/Point72/csp/wiki/6.-Profiler)
+- [7. Caching](https://github.com/Point72/csp/wiki/7.-Caching)
 
 # Contributing
 Contributions are welcome on this project. We distribute under the terms of the [Apache 2.0 license](https://github.com/Point72/csp/blob/main/LICENSE).
