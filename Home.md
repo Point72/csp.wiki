@@ -13,13 +13,14 @@ adapters or in realtime mode using realtime input adapters.
 # Contents
 - [0. Introduction](https://github.com/Point72/csp/wiki/0.-Introduction)
 - [1. Generic Nodes (csp.baselib)](https://github.com/Point72/csp/wiki/1.-Generic-Nodes-(csp.baselib))
-- [2. Statistics Nodes (csp.stats)](https://github.com/Point72/csp/wiki/2.-Statistics-Nodes-(csp.stats))
-- [3. Adapters](https://github.com/Point72/csp/wiki/3.-Adapters)
-- [4. Dynamic Graphs](https://github.com/Point72/csp/wiki/4.-Dynamic-Graphs)
-- [5. csp.Struct](https://github.com/Point72/csp/wiki/5.-csp.Struct)
-- [6. Profiler](https://github.com/Point72/csp/wiki/6.-Profiler)
-- [7. Caching](https://github.com/Point72/csp/wiki/7.-Caching)
-- [8. Random Time Series Generation](https://github.com/Point72/csp/wiki/8.-Random-Time-Series-Generation-(csp.random))
+- [2. Math Nodes (csp.math)](https://github.com/Point72/csp/wiki/2.-Math-Nodes-(csp.math))
+- [3. Statistics Nodes (csp.stats)](https://github.com/Point72/csp/wiki/3.-Statistics-Nodes-(csp.stats))
+- [4. Random Time Series Generation](https://github.com/Point72/csp/wiki/4.-Random-Time-Series-Generation-(csp.random))
+- [5. Adapters](https://github.com/Point72/csp/wiki/5.-Adapters)
+- [6. Dynamic Graphs](https://github.com/Point72/csp/wiki/6.-Dynamic-Graphs)
+- [7. csp.Struct](https://github.com/Point72/csp/wiki/7.-csp.Struct)
+- [8. Profiler](https://github.com/Point72/csp/wiki/8.-Profiler)
+- [9. Caching](https://github.com/Point72/csp/wiki/9.-Caching)
 
 # Contributing
 Contributions are welcome on this project. We distribute under the terms of the [Apache 2.0 license](https://github.com/Point72/csp/blob/main/LICENSE).
