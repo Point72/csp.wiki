@@ -31,6 +31,8 @@ For **questions** or to discuss **larger changes or features**, please use our [
 
 For **contributions**, please see our [developer documentation](https://github.com/Point72/csp/wiki/99.-Developer). We have `help wanted` and `good first issue` tags on our issues page, so these are a great place to start.
 
+For **documentation updates**, make PRs that update the pages in `/docs/wiki`. The documentation is pushed to the GitHub wiki automatically through a GitHub workflow. Note that direct updates to this wiki will be overwritten.
+
 # Roadmap
 We do not have a formal roadmap, but we're happy to discuss features, improvements, new adapters, etc, in our [discussions area](https://github.com/Point72/csp/discussions). Here are some high level items we hope to accomplish in the next few months:
 
@@ -41,5 +43,3 @@ We do not have a formal roadmap, but we're happy to discuss features, improvemen
 - `csp-gateway`: Application development framework, built with [FastAPI](https://fastapi.tiangolo.com) and [Perspective](https://github.com/finos/perspective). This is a library we have built internally at Point72 on top of `csp` that we hope to open source later in 2024. It allows for easier construction of modular `csp` applications, along with a pluggable REST/WebSocket API and interactive UI.
 - Interactive graph viewer, both standalone and viewable in Jupyter (with something like [ipydagred3](https://github.com/timkpaine/ipydagred3))
 - Sympy integration via [`lambdify`](https://docs.sympy.org/latest/modules/utilities/lambdify.html) ([#59](https://github.com/Point72/csp/issues/59))
-
-
