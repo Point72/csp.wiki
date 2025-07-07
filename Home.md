@@ -8,19 +8,19 @@ CSP (Composable Stream Processing) is a library for high-performance real-time e
 
 ## Key Features
 
-- **Powerful C++ Engine:** Execute the graph using CSP's C++ Graph Processing Engine
-- **Simulation (i.e., offline) mode:** Test workflows on historical data and quickly move to real-time data in deployment
-- **Infrastructure-agnostic:** Connect to any data format or storage database, using built-in (Parquet, Kafka, etc.) or custom adapters
-- **Library of built-in operations:** Write workflows quickly using CSP's built-in set of general, statistical, mathematical "nodes" that define common runtime computations
-- **Highly-customizable:** Write your own input and output adapters for any data/storage formats, and real-time adapters for specific workflows
-- **PyData interoperability:** Use your favorite libraries from the Scientific Python Ecosystem for numerical and statistical computations
-- **Functional/declarative style:** Write concise and composable code for stream processing by building graphs in Python
+*   **Powerful C++ Engine:** Execute the graph using CSP's C++ Graph Processing Engine
+*   **Simulation (i.e., offline) mode:** Test workflows on historical data and quickly move to real-time data in deployment
+*   **Infrastructure-agnostic:** Connect to any data format or storage database, using built-in (Parquet, Kafka, etc.) or custom adapters
+*   **Library of built-in operations:** Write workflows quickly using CSP's built-in set of general, statistical, mathematical "nodes" that define common runtime computations
+*   **Highly-customizable:** Write your own input and output adapters for any data/storage formats, and real-time adapters for specific workflows
+*   **PyData interoperability:** Use your favorite libraries from the Scientific Python Ecosystem for numerical and statistical computations
+*   **Functional/declarative style:** Write concise and composable code for stream processing by building graphs in Python
 
 ## Get Started
 
-- [Install CSP](Installation) and [write your first CSP program](First-Steps)
-- Learn more about [nodes](CSP-Node), [graphs](CSP-Graph), and [execution modes](Execution-Modes)
-- Learn to extend CSP with [adapters](Adapters)
+*   [Install CSP](Installation) and [write your first CSP program](First-Steps)
+*   Learn more about [nodes](CSP-Node), [graphs](CSP-Graph), and [execution modes](Execution-Modes)
+*   Learn to extend CSP with [adapters](Adapters)
 
 ## Applications
 
@@ -59,10 +59,10 @@ Check out the [examples directory](https://github.com/Point72/csp/tree/main/exam
 
 ## Community
 
-- [Contribute](Contribute) to CSP and help improve the project
-- Read about future plans in the [project roadmap](Roadmap)
+*   [Contribute](Contribute) to CSP and help improve the project
+*   Read about future plans in the [project roadmap](Roadmap)
 
-> [!TIP]
+> \[!TIP]
 > Find relevant docs with GitHub’s search function, use `repo:Point72/csp type:wiki <search terms>` to search the documentation Wiki Pages.
 
 ## License

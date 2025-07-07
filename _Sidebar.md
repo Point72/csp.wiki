@@ -10,55 +10,55 @@ Notes for editors:
 
 **Get Started (Tutorials)**
 
-- [Installation](Installation)
-- [First Steps](First-Steps)
-- [More with CSP](More-with-CSP)
-- [Build a Basic App](More-with-CSP)
-- [IO with Adapters](IO-with-Adapters)
+*   [Installation](Installation)
+*   [First Steps](First-Steps)
+*   [More with CSP](More-with-CSP)
+*   [Build a Basic App](More-with-CSP)
+*   [IO with Adapters](IO-with-Adapters)
 
 **Concepts**
 
-- [CSP Node](CSP-Node)
-- [CSP Graph](CSP-Graph)
-- [Historical Buffers](Historical-Buffers)
-- [Execution Modes](Execution-Modes)
-- [Adapters](Adapters)
-- [Feedback and Delayed Edge](Feedback-and-Delayed-Edge)
-- [Common Mistakes](Common-Mistakes)
+*   [CSP Node](CSP-Node)
+*   [CSP Graph](CSP-Graph)
+*   [Historical Buffers](Historical-Buffers)
+*   [Execution Modes](Execution-Modes)
+*   [Adapters](Adapters)
+*   [Feedback and Delayed Edge](Feedback-and-Delayed-Edge)
+*   [Common Mistakes](Common-Mistakes)
 
 **How-to guides**
 
-- [Use Statistical Nodes](Use-Statistical-Nodes)
-- [Create Dynamic Baskets](Create-Dynamic-Baskets)
-- Write Adapters:
-  - [Write Historical Input Adapters](Write-Historical-Input-Adapters)
-  - [Write Realtime Input Adapters](Write-Realtime-Input-Adapters)
-  - [Write Output Adapters](Write-Output-Adapters)
-- [Profile CSP Code](Profile-CSP-Code)
+*   [Use Statistical Nodes](Use-Statistical-Nodes)
+*   [Create Dynamic Baskets](Create-Dynamic-Baskets)
+*   Write Adapters:
+    *   [Write Historical Input Adapters](Write-Historical-Input-Adapters)
+    *   [Write Realtime Input Adapters](Write-Realtime-Input-Adapters)
+    *   [Write Output Adapters](Write-Output-Adapters)
+*   [Profile CSP Code](Profile-CSP-Code)
 
 **References**
 
-- API Reference
-  - [Base Nodes API](Base-Nodes-API)
-  - [Base Adapters API](Base-Adapters-API)
-  - [Basket Nodes API](Basket-Nodes-API)
-  - [Graph Utilities API](Graph-Utilities-API)
-  - [Math and Logic Nodes API](Math-and-Logic-Nodes-API)
-  - [Statistical Nodes API](Statistical-Nodes-API)
-  - [Functional Methods API](Functional-Methods-API)
-  - [Adapters (Kafka, Parquet, DBReader) API](Input-Output-Adapters-API)
-  - [Random Time Series Generators API](Random-Time-Series-Generators-API)
-  - [`csp.Struct` API](csp.Struct-API)
-  - [`csp.dynamic` API](csp.dynamic-API)
-  - [`csp.profiler` API](csp.profiler-API)
-- [Glossary of Terms](Glossary)
-- [Examples](https://github.com/Point72/csp/tree/main/examples)
+*   API Reference
+    *   [Base Nodes API](Base-Nodes-API)
+    *   [Base Adapters API](Base-Adapters-API)
+    *   [Basket Nodes API](Basket-Nodes-API)
+    *   [Graph Utilities API](Graph-Utilities-API)
+    *   [Math and Logic Nodes API](Math-and-Logic-Nodes-API)
+    *   [Statistical Nodes API](Statistical-Nodes-API)
+    *   [Functional Methods API](Functional-Methods-API)
+    *   [Adapters (Kafka, Parquet, DBReader) API](Input-Output-Adapters-API)
+    *   [Random Time Series Generators API](Random-Time-Series-Generators-API)
+    *   [`csp.Struct` API](csp.Struct-API)
+    *   [`csp.dynamic` API](csp.dynamic-API)
+    *   [`csp.profiler` API](csp.profiler-API)
+*   [Glossary of Terms](Glossary)
+*   [Examples](https://github.com/Point72/csp/tree/main/examples)
 
 **Developer Guide**
 
-- [Contributing](Contribute)
-- [Development Setup](Local-Development-Setup)
-- [Build CSP from Source](Build-CSP-from-Source)
-- [GitHub Conventions (for maintainers)](GitHub-Conventions)
-- [Release Process (for maintainers)](Release-Process)
-- [Roadmap](Roadmap)
+*   [Contributing](Contribute)
+*   [Development Setup](Local-Development-Setup)
+*   [Build CSP from Source](Build-CSP-from-Source)
+*   [GitHub Conventions (for maintainers)](GitHub-Conventions)
+*   [Release Process (for maintainers)](Release-Process)
+*   [Roadmap](Roadmap)
